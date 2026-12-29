@@ -7,8 +7,8 @@ export const UI = {
   },
   teamTitle: { da: "Hvem er med?", en: "Who’s playing?" },
   teamHelp: {
-    da: "Skriv de fire børns navne. Hver får sin egen farve i spillene.",
-    en: "Type the four children’s names. Each gets their own colour in the games.",
+    da: "Hver får sin egen farve i spillene. Ret navnene, hvis holdet er et andet.",
+    en: "Each gets their own colour in the games. Change the names if the team is different.",
   },
   child: { da: "Barn", en: "Child" },
   colours: [{ da: "Guld", en: "Gold" }, { da: "Pink", en: "Pink" }, { da: "Mint", en: "Mint" }, { da: "Blå", en: "Blue" }],

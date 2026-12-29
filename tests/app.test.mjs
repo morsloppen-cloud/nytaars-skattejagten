@@ -67,6 +67,12 @@ test("setup link round-trips, including Danish letters", () => {
   assert.deepEqual(S.decodeSetup(S.encodeSetup(setup)), setup);
   assert.equal(S.decodeSetup("%%%"), null);
 });
+test("the four children are filled in, also on phones that saved empty names", () => {
+  const names = ["Martino", "Bjørn", "Freya", "Karla"];
+  assert.deepEqual(S.fresh().players, names);
+  assert.deepEqual(S.clean({ players: ["", "", "", ""] }).players, names);
+  assert.deepEqual(S.clean({ players: ["Bo", "", "", ""] }).players, ["Bo", "", "", ""]);
+});
 test("catch-up codes are unique", () => assert.equal(new Set(S.CATCH_UP.slice(1)).size, S.POST_COUNT));
 
 test("content is complete in both languages", () => {

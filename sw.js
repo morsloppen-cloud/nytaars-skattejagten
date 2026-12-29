@@ -1,5 +1,5 @@
 // Raise the number whenever a file changes, so installed phones fetch the new version.
-const CACHE = "nytaarsjagt-v3";
+const CACHE = "nytaarsjagt-v4";
 const FILES = [
   "./", "./index.html", "./styles.css", "./manifest.webmanifest",
   "./js/app.js", "./js/content.js", "./js/fx.js", "./js/geo.js", "./js/i18n.js", "./js/mapview.js", "./js/route.js", "./js/state.js",

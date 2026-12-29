@@ -7,11 +7,13 @@ const KEY = "nytaarsjagt-2026";
 // Typed on another phone to jump to the same place in the hunt. Index = solved posts.
 export const CATCH_UP = [null, "2412", "7038", "5519", "8264", "3907", "6183"];
 
+export const DEFAULT_PLAYERS = ["Martino", "Bjørn", "Freya", "Karla"];
+
 export const fresh = () => ({
   v: 2,
   lang: (globalThis.navigator?.language ?? "da").toLowerCase().startsWith("da") ? "da" : "en",
   sound: true,
-  players: ["", "", "", ""],
+  players: [...DEFAULT_PLAYERS],
   phase: "setup", // setup | walk | post | solved | finale | done
   post: 0, // 0-5 = current post, 6 = the treasure
   stage: 0,
@@ -47,7 +49,7 @@ export function clean(raw) {
   if (raw.lang === "da" || raw.lang === "en") s.lang = raw.lang;
   s.sound = raw.sound !== false;
   s.demo = raw.demo === true;
-  if (Array.isArray(raw.players)) s.players = s.players.map((_, i) => String(raw.players[i] ?? "").slice(0, 14));
+  if (Array.isArray(raw.players) && raw.players.some(Boolean)) s.players = s.players.map((_, i) => String(raw.players[i] ?? "").slice(0, 14));
   s.setup = cleanSetup(raw.setup);
   if (raw.v !== 2 && s.setup.radius === 25) s.setup.radius = DEFAULT_RADIUS; // 25 was the default in version 1
   if (PHASES.includes(raw.phase) && Number.isInteger(raw.post) && raw.post >= 0 && raw.post <= POST_COUNT) {
