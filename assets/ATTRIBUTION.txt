@@ -1,0 +1,11 @@
+map.webp
+Map data (c) OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+Show "(c) OpenStreetMap contributors" with a link to that page wherever the map is displayed.
+
+The illustration was painted by tools/build-map.mjs from the OpenStreetMap extract in
+tools/osm-area.json (itself under the ODbL). The forest clearing, its tracks and a few tree groups
+are not in OpenStreetMap; they were placed by hand and are approximate. No aerial imagery is included.
+
+icon.svg, icon-*.png, apple-touch-icon.png
+Original artwork made for this app.

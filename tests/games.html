@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Games – dev harness</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../js/games/games.css">
+<style>
+  :root { --night:#0b1030; --panel:#161d4a; --line:#34408a; --ink:#fdf6e3; --muted:#b9c0ea; --gold:#ffc94d; --on-gold:#1d1503; --pink:#ff5d8f; --mint:#4fe0b5; --sky:#58b8ff; --bad:#ff7a6b; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 17px/1.4 system-ui, sans-serif; }
+  nav { display: flex; gap: 6px; padding: 6px 16px; }
+  nav select, nav button { min-height: 36px; font: inherit; font-size: 15px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+  nav select { flex: 1; min-width: 0; }
+  main { max-width: 430px; margin: 0 auto; padding: 0 16px 16px; }
+</style>
+</head>
+<body>
+<nav>
+  <select id="game" aria-label="Game"></select>
+  <button id="lang">DA / EN</button>
+  <button id="again">Remount</button>
+</nav>
+<main id="box"></main>
+<script type="module">
+import { mountGame } from "../js/games/index.js";
+
+const L = (da, en) => ({ da, en });
+const words = (s) => s.split(";").map((p) => { const [word, hint] = p.split("="); return { word, hint }; });
+const CONFIG = {
+  stopclock: { target: 10, tolerance: 1, rounds: 1 },
+  hangman: { maxWrong: 7, words: {
+    da: words("KRANSEKAGE=Den bygges i ringe og spises ved midnat;RAKET=Den flyver op og siger bang;ÅRSSKIFTE=Det sker klokken 24;HØJTALER=Den spiller musik til festen;KÆLDER=Her er mørkt og koldt under huset;CHAMPAGNE=Bobler til de voksne;NYTÅR=Det fejrer vi i aften;SLØJFE=Den bindes om en gave"),
+    en: words("FIREWORKS=They light up the sky;MIDNIGHT=When the new year begins;ROCKET=It flies up and goes bang;BALLOON=You fill it with air;SPARKLER=A little stick of stars;TREASURE=You are hunting for it;DECEMBER=The last one of twelve;CLOCK=It strikes twelve"),
+  } },
+  simon: { lengths: [3, 4, 5] },
+  codelock: { clues: [
+    { audience: "kids", text: L("Hvor mange ben har en edderkop?", "How many legs does a spider have?"), answer: 8 },
+    { audience: "adults", text: L("Sidste ciffer i det årstal, hvor Berlinmuren faldt", "The last digit of the year the Berlin Wall fell"), answer: 9 },
+    { audience: "kids", text: L("Hvor mange farver har Dannebrog?", "How many colours are there in the Danish flag?"), answer: 2 },
+    { audience: "adults", text: L("Hvor mange nuller er der i en million?", "How many zeros are there in one million?"), answer: 6 },
+  ], hint: L("Edderkoppen har lige så mange ben som en blæksprutte har arme.", "A spider has as many legs as an octopus has arms.") },
+  holdtogether: { pads: 4, seconds: 10, rounds: 3 },
+  timeline: { events: [
+    { text: L("Det nye år blev skudt ind over hele landet", "The new year was welcomed all over the country"), date: "2026-01-01", when: L("1. januar 2026", "1 January 2026") },
+    { text: L("Fastelavn med boller og tøndeslagning", "Shrovetide with buns and hitting the barrel"), date: "2026-02-15", when: L("15. februar 2026", "15 February 2026") },
+    { text: L("Årets længste dag og bål på stranden", "The longest day and bonfires on the beach"), date: "2026-06-23", when: L("23. juni 2026", "23 June 2026") },
+    { text: L("Skolerne begyndte igen efter sommerferien", "Schools started again after the summer"), date: "2026-08-10", when: L("Midt i august 2026", "Mid-August 2026") },
+    { text: L("Juleaften med dans om træet", "Christmas Eve and dancing around the tree"), date: "2026-12-24", when: L("24. december 2026", "24 December 2026") },
+  ] },
+};
+
+const q = new URLSearchParams(location.search);
+const names = q.has("names") ? q.get("names").split("|") : ["Alma", "Christoffer", "Bo", "Giulia"];
+const box = document.getElementById("box");
+const pick = document.getElementById("game");
+for (const g in CONFIG) pick.append(new Option(g, g));
+pick.value = q.get("game") || "stopclock";
+let lang = q.get("lang") || "da";
+let audio;
+const sound = {
+  tone(freq, ms = 200, type = "sine") {
+    if (!audio) return;
+    const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
+    o.type = type; o.frequency.value = freq;
+    v.gain.setValueAtTime(0.12, t); v.gain.exponentialRampToValueAtTime(0.001, t + ms / 1000);
+    o.connect(v).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);
+  },
+  good() { [523, 659, 784].forEach((f, i) => setTimeout(() => this.tone(f, 200), i * 90)); },
+  bad() { this.tone(160, 300, "sawtooth"); },
+  buzz(p) { navigator.vibrate?.(p); },
+};
+if (!q.has("mute")) addEventListener("click", () => { audio ??= new AudioContext(); }, { once: true });
+
+window.solved = [];
+function mount() {
+  window.handle?.destroy();
+  window.solved = [];
+  window.config = { ...CONFIG[pick.value], ...JSON.parse(q.get("config") || "{}") };
+  window.handle = mountGame(pick.value, box, { config: window.config, lang, players: names, sound, onSolved: (r) => window.solved.push(r) });
+}
+document.getElementById("lang").onclick = () => { lang = lang === "da" ? "en" : "da"; document.documentElement.lang = lang; window.handle.setLang(lang); };
+document.getElementById("again").onclick = mount;
+pick.onchange = mount;
+mount();
+</script>
+</body>
+</html>
