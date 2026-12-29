@@ -7,25 +7,16 @@ Regn med ca. 40-45 minutter med børn i roligt tempo.
 Appen er en ren statisk hjemmeside: ingen server, intet login, og GPS-positionen forlader aldrig telefonen.
 Den kan installeres på telefonen og virker uden internet, når den har været åbnet én gang.
 
-## Læg den på nettet
+## Siden
 
-GPS og installation kræver **https**. Med GitHub Pages:
+**https://morsloppen-cloud.github.io/nytaars-skattejagten/**
 
-1. Opret et tomt repository, fx `nytaarsjagt`, på din GitHub-konto.
-2. Kør i denne mappe:
-   ```
-   git init -b main
-   git add .
-   git commit -m "Nytårsjagten 2026"
-   git remote add origin https://github.com/<konto>/nytaarsjagt.git
-   git push -u origin main
-   ```
-3. På GitHub: **Settings → Pages → Deploy from a branch → main / (root)**.
-4. Efter et par minutter ligger den på `https://<konto>.github.io/nytaarsjagt/`.
+GitHub Pages viser altid det, der ligger på `main`. Efter en rettelse: hæv nummeret i `sw.js`, og kør
+`git add . && git commit -m "Rettelse" && git push`. Den nye udgave er på nettet efter et par minutter.
 
 Siden er offentlig for alle, der kender adressen, og kortet viser startstedet. Slet repoet bagefter, hvis du vil.
 
-Prøv den først på computeren: dobbeltklik på `Start.cmd`, og åbn http://localhost:4174.
+Prøv den på computeren: dobbeltklik på `Start.cmd`, og åbn http://localhost:4174.
 
 ## Før nytårsaften
 
